@@ -2,7 +2,7 @@ name: management
 
 services: 
   socket-proxy: 
-    image: ${SOCKET_PROXY_IMAGE}
+    image: tecnativa/docker-socket-proxy:latest
     container_name: socket-proxy
     restart: unless-stopped
     environment: 
@@ -42,7 +42,7 @@ services:
     # DO NOT PUBLISH port 2375
 
   portainer: 
-    image: ${PORTAINER_IMAGE}
+    image: portainer/portainer-ce:lts
     container_name: portainer
     restart: unless-stopped
     command: -H tcp://socket-proxy:2375 --http-enabled
@@ -58,11 +58,11 @@ services:
       - socket-proxy
 
   nginx-proxy-manager:
-    image: ${NPM_IMAGE}
+    image: jc21/nginx-proxy-manager:latest
     container_name: nginx-proxy-manager
     restart: unless-stopped
     environment:
-      TZ: ${TZ}
+      TZ: America/New_York
     ports:
       - "80:80"
       - "443:443"
