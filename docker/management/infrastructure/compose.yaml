@@ -1,0 +1,97 @@
+name: management
+
+services: 
+  socket-proxy: 
+    image: ${SOCKET_PROXY_IMAGE}
+    container_name: socket-proxy
+    restart: unless-stopped
+    environment: 
+      # Portainer access
+      CONTAINERS: "1"
+      IMAGES: "1"
+      NETWORKS: "1"
+      VOLUMES: "1"
+      INFO: "1"
+      EVENTS: "1"
+      PING: "1"
+      VERSION: "1"
+
+      # Write operation for portainer
+      POST: "0"
+
+      # API denied
+      AUTH: "0"
+      BUILD: "0"
+      COMMIT: "0"
+      CONFIGS: "0"
+      DISTRIBUTION: "0"
+      EXEC: "0"
+      GRPC: "0"
+      PLUGINS: "0"
+      SECRETS: "0"
+      SERVICES: "0"
+      SESSION: "0"
+      SWARM: "0"
+      SYSTEM: "0"
+      TASKS: "0"
+    volumes: 
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    networks: 
+      - socket_proxy
+
+    # DO NOT PUBLISH port 2375
+
+  portainer: 
+    image: ${PORTAINER_IMAGE}
+    container_name: portainer
+    restart: unless-stopped
+    command: -H tcp://socket-proxy:2375 --http-enabled
+    # ports: 
+      # - "9443:9443" # https
+      # - "9000:9000" # http
+    volumes: 
+      - portainer_data:/data
+    networks: 
+      - management
+      - socket_proxy
+    depends_on: 
+      - socket-proxy
+
+  nginx-proxy-manager:
+    image: ${NPM_IMAGE}
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ}
+    ports:
+      - "80:80"
+      - "443:443"
+      # - "81:81"
+    volumes:
+      - npm_data:/data
+      - npm_letsencrypt:/etc/letsencrypt
+    networks:
+      - management
+      - applications
+
+volumes:
+  portainer_data:
+    name: portainer_data
+  npm_data:
+    name: npm_data
+  npm_letsencrypt:
+    name: npm_letsencrypt
+
+networks: 
+  management: 
+    name: management
+    driver: bridge
+
+  socket_proxy: 
+    name: socket_proxy
+    driver: bridge
+    internal: true
+
+  applications: 
+    name: applications
+    driver: bridge

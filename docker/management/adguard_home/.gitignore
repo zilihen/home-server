@@ -1,0 +1,4 @@
+work/
+conf/
+.env
+.env.*
