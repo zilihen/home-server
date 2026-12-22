@@ -43,16 +43,14 @@ The current docker network is structured or segmented as follow:
 > Yes, you can have one service be in multiple networks
 
 Because no ports is expose, access is a bit different: 
-<<<<<<< HEAD
 * If you have a VPN service such as Netbird or Pangolin, you can install them on the docker compose stack as a gateway and access the service via internal docker ip-address that docker assign to each service. For example, if portainer admin UI is on `172.20.10.1` then accessing it would be `172.20.10.1:9000` (Note: 9000 is the default http port for portainer admin UI, while 9443 is the default https port for portainer admin UI)
-    * Make sure the VPN is part of all the networks you want to have access to.
-=======
-* If you have a VPN service such as Netbird or Pangolin, you can install them on the docker compose stack as a gateway and access the backend service via internal docker ip-address that docker assign to each service. For example, if portainer admin UI is on `172.20.10.1` then accessing it would be `172.20.10.1:9000` (Note: 9000 is the default http port for portainer admin UI, while 9443 is the default https port for portainer admin UI)
->>>>>>> refs/remotes/origin/main
+    * Make sure the VPN is part of all the docker networks you want to have access to.
 * If using a local reverse proxy manager that is on the same docker host, make sure the local reverse proxy is part of the docker network where you want to access the service.
-    * You can then directly map `subdomain.mydomain` to `<service-name>:port` since all docker services name are unique within a docker network (or network segment).
+    * You can then directly map `subdomain.mydomain` to `<service-name>:port` since all docker services name are unique within a docker network (or network segment), so docker DNS just map each service to their IP address.
         * Using portainer as an example again, in our local reverse proxy we can map `portainer.home.arpa` to `portainer:9000` or `172.20.10.1:9000`
     * Note: using this approach may need to temporary expose the port to the host for the reverse proxy manager so you can set it up. After you set up the domain for the local reverse proxy manager, you remove the exposure or keep it expose (up to you).
+
+> If a service is part of multiple docker networks it will have multiple ip addresses, in that case it does not matter which one you use. 
 
 > [!tip]
 > If using the local reverse proxy, you would need to configure a DNS server (or resolver) that points domain lookup to the host ip (Yes, the actual host ip) where the local reverse proxy is hosted so that the proxy can forward the request/traffic to the correct backend service.
@@ -60,4 +58,15 @@ Because no ports is expose, access is a bit different:
 > Example:
 > - DNS server points the local domain lookup for the domain `portainer.home.arpa` to the host ip address `192.168.1.200` where the proxy is hosted. So, DNS server responds with the host ip address.
 > - Client connects to `192.168.1.200` on port 80 (http) or port 443 (https) and contacts the reverse proxy to forward the domain to the correct backend service for local access. 
+
+
+To list all docker network(s):
+```sh 
+docker network ls
+```
+
+To inspect a docker network: 
+```sh 
+docker network inspect <network-name>
+```
 
