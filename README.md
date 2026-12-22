@@ -44,10 +44,13 @@ The current docker network is structured or segmented as follow:
 
 Because no ports is expose, access is a bit different: 
 * If you have a VPN service such as Netbird or Pangolin, you can install them on the docker compose stack as a gateway and access the service via internal docker ip-address that docker assign to each service. For example, if portainer admin UI is on `172.20.10.1` then accessing it would be `172.20.10.1:9000` (Note: 9000 is the default http port for portainer admin UI, while 9443 is the default https port for portainer admin UI)
+    * Make sure the VPN is part of all the networks you want to have access to.
 * If using a local reverse proxy manager that is on the same docker host, make sure the local reverse proxy is part of the docker network where you want to access the service.
     * You can then directly map `subdomain.mydomain` to `<service-name>:port` since all docker services name are unique within a docker network (or network segment).
         * Using portainer as an example again, in our local reverse proxy we can map `portainer.home.arpa` to `portainer:9000` or `172.20.10.1:9000`
     * Note: using this approach may need to temporary expose the port to the host for the reverse proxy manager so you can set it up. After you set up the domain for the local reverse proxy manager, you remove the exposure or keep it expose (up to you).
 
 > [!tip]
-> If using the local reverse proxy, you would need to configure a DNS server (or resolver) to route traffic to your local reverse proxy host ip (Yes, the actual host ip since the traffic port is expose to the host). 
+> If using the local reverse proxy, you would need to configure a DNS server (or resolver) to route traffic to your local reverse proxy host ip (Yes, the actual host ip since the traffic port is expose to the host).
+
+To  
