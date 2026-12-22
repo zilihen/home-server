@@ -42,7 +42,7 @@ The current docker network is structured or segmented as follow:
 
 > Yes, you can have one service be in multiple networks
 
-Because no backend ports (e.g. admin portal port) is expose, access is a bit different: 
+Because no backend ports (e.g. admin portal port) are exposed, accessing them is a bit different: 
 * If you have a VPN service such as Netbird or Pangolin, you can install them on the docker compose stack as a gateway and access the service via internal docker ip-address that docker assign to each service. For example, if portainer admin UI is on `172.20.10.1` then accessing it would be `172.20.10.1:9000` (Note: 9000 is the default http port for portainer admin UI, while 9443 is the default https port for portainer admin UI)
     * Make sure the VPN is part of all the docker networks you want to have access to.
 * If using a local reverse proxy manager that is on the same docker host, make sure the local reverse proxy is part of the docker network where you want to access the service.
