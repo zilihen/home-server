@@ -1,8 +1,11 @@
 # Networks 
 
+> [!tip]
+> Run `docker compose up -d` command here first! So, all non-internal networks are setup
+
 All non-internal networks are created and managed here: 
-* management
-* applications
+- `management`
+- `applications`
 
 I also have my VPN service set up here. If you do not wished to use this service, you can remove it or change it to something else. 
 
@@ -11,7 +14,7 @@ I also have my VPN service set up here. If you do not wished to use this service
 > - Create a dummy service 
 > - Set an actual service
 > - Manage the network somewhere else
-> - Manually create the docker networks use the `docker network create` command
+> - Manually create the docker networks using the `docker network create` command
 
 
 ## Create `.env` file

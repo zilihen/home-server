@@ -28,7 +28,7 @@ This is the current structure of this repo
 
 ## Docker Network
 
-As mentioned previously above, I do not expose any docker ports (except for some such as http/https traffic port) to the host so everything is managed and resolved internally via `docker network`. However, it is also really easy to expose the ports to the host so external management and access can be allowed.
+As mentioned previously above, I do not expose any docker ports (except for some such as http/https traffic port) to the host so everything is managed and resolved via internal Docker DNS. However, it is also really easy to expose the ports to the host so external management and access can be allowed.
 
 The current docker network is structured or segmented as follow:
 * `socket-proxy`
