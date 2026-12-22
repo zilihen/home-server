@@ -56,7 +56,7 @@ Because no ports is expose, access is a bit different:
 > If using the local reverse proxy, you would need to configure a DNS server (or resolver) that points domain lookup to the host ip (Yes, the actual host ip) where the local reverse proxy is hosted so that the proxy can forward the request/traffic to the correct backend service.
 >
 > Example:
-> - DNS server points the local domain lookup for the domain `portainer.home.arpa` to the host ip address `192.168.1.200` where the proxy is hosted. So, DNS server responds with the host ip address.
+> - DNS server points the local domain lookup for the local domain `portainer.home.arpa` to the host ip address `192.168.1.200` where the proxy is hosted. So, DNS server responds with the host ip address.
 > - Client connects to `192.168.1.200` on port 80 (http) or port 443 (https) and contacts the reverse proxy to forward the domain to the correct backend service for local access. 
 
 
