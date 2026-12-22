@@ -3,7 +3,7 @@
 This repo contains all my Docker Compose files and other files used to set up my home server. This is a breakdown on how I organize them.
 
 > [!note]
-> This repo assumes all docker containers are managed under one host as no admin portal ports are exposed to the host. This provides some layers of security and isolation as no hosts outside of this one can access any critical services that are running internally (however, it can also be easily configured to expose ports to the host as all you need to do is to just expose it). Everything is integrated into one system and services’ access is resolved via internal Docker DNS using `docker network` (more on this later).
+> This repo assumes all docker containers are managed under one host as no admin portal ports are exposed to the host. This provides some layers of security and isolation as no hosts outside of this one can access any critical backend services that are running internally (however, it can also be easily configured to expose ports to the host as all you need to do is to just expose it). Everything is integrated into one system and services’ access is resolved via internal Docker DNS using `docker network` (more on this later).
 
 ## Prerequisite
 
@@ -28,7 +28,7 @@ This is the current structure of this repo
 
 ## Docker Network
 
-As mentioned previously above, I do not expose any docker ports (except for some such as http/https traffic port) to the host so everything is managed internally via `docker network`. However, it is also really easy to expose the ports to the host so external management and access can be allowed.
+As mentioned previously above, I do not expose any docker ports (except for some such as http/https traffic port) to the host so everything is managed and resolved internally via `docker network`. However, it is also really easy to expose the ports to the host so external management and access can be allowed.
 
 The current docker network is structured or segmented as follow:
 * `socket-proxy`
@@ -38,19 +38,26 @@ The current docker network is structured or segmented as follow:
     * Portainer and Ngnix Manager is on this network
 * `applications`
     * Ngnix Manager is on this network since it need to access the applica
-    * All my backend services
+    * All my app backend services such as jellyfin and immich 
 
 > Yes, you can have one service be in multiple networks
 
 Because no ports is expose, access is a bit different: 
+<<<<<<< HEAD
 * If you have a VPN service such as Netbird or Pangolin, you can install them on the docker compose stack as a gateway and access the service via internal docker ip-address that docker assign to each service. For example, if portainer admin UI is on `172.20.10.1` then accessing it would be `172.20.10.1:9000` (Note: 9000 is the default http port for portainer admin UI, while 9443 is the default https port for portainer admin UI)
     * Make sure the VPN is part of all the networks you want to have access to.
+=======
+* If you have a VPN service such as Netbird or Pangolin, you can install them on the docker compose stack as a gateway and access the backend service via internal docker ip-address that docker assign to each service. For example, if portainer admin UI is on `172.20.10.1` then accessing it would be `172.20.10.1:9000` (Note: 9000 is the default http port for portainer admin UI, while 9443 is the default https port for portainer admin UI)
+>>>>>>> refs/remotes/origin/main
 * If using a local reverse proxy manager that is on the same docker host, make sure the local reverse proxy is part of the docker network where you want to access the service.
     * You can then directly map `subdomain.mydomain` to `<service-name>:port` since all docker services name are unique within a docker network (or network segment).
         * Using portainer as an example again, in our local reverse proxy we can map `portainer.home.arpa` to `portainer:9000` or `172.20.10.1:9000`
     * Note: using this approach may need to temporary expose the port to the host for the reverse proxy manager so you can set it up. After you set up the domain for the local reverse proxy manager, you remove the exposure or keep it expose (up to you).
 
 > [!tip]
-> If using the local reverse proxy, you would need to configure a DNS server (or resolver) to route traffic to your local reverse proxy host ip (Yes, the actual host ip since the traffic port is expose to the host).
+> If using the local reverse proxy, you would need to configure a DNS server (or resolver) that points domain lookup to the host ip (Yes, the actual host ip) where the local reverse proxy is hosted so that the proxy can forward the request/traffic to the correct backend service.
+>
+> Example:
+> - DNS server points the local domain lookup for the domain `portainer.home.arpa` to the host ip address `192.168.1.200` where the proxy is hosted. So, DNS server responds with the host ip address.
+> - Client connects to `192.168.1.200` on port 80 (http) or port 443 (https) and contacts the reverse proxy to forward the domain to the correct backend service for local access. 
 
-To  
