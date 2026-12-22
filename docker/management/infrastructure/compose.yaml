@@ -1,5 +1,18 @@
 name: management
 
+networks: 
+  socket_proxy: 
+    name: socket_proxy
+    driver: bridge
+    internal: true
+    ipam: 
+      config: 
+        - subnet: 172.20.0.0/24
+  management:
+    external: true
+  applications:
+    external: true
+
 services: 
   socket-proxy: 
     image: tecnativa/docker-socket-proxy:latest
@@ -52,8 +65,9 @@ services:
     volumes: 
       - portainer_data:/data
     networks: 
-      - management
-      - socket_proxy
+      management:
+        ipv4_address: 172.20.10.20
+      socket_proxy: {}
     depends_on: 
       - socket-proxy
 
@@ -71,32 +85,9 @@ services:
       - npm_data:/data
       - npm_letsencrypt:/etc/letsencrypt
     networks:
-      - management
-      - applications
-  
-  netbird-client: 
-    image: netbirdio/netbird:latest
-    container_name: netbird-client
-    hostname: docker-router
-    restart: unless-stopped
-    cap_add: 
-      - NET_ADMIN
-      - SYS_ADMIN
-      - SYS_RESOURCE
-    devices: 
-      - dev/net/tun
-    environment:
-      - NB_SETUP_KEY=${SETUP_KEY}
-    sysctls:
-      # - net.ipv6.conf.all.disable_ipv6=0
-      # - net.ipv6.conf.all.forwarding=1
-      - net.ipv4.conf.all.forwarding=1
-    volumes: 
-      - netbird-client:/var/lib/netbird
-    networks: 
-      - management
-      - applications
-
+      management:
+        ipv4_address: 172.20.10.30
+      applications: {} 
 volumes:
   portainer_data:
     name: portainer_data
@@ -104,28 +95,4 @@ volumes:
     name: npm_data
   npm_letsencrypt:
     name: npm_letsencrypt
-  netbird-client:
-    name: netbird-client
-
-networks: 
-  socket_proxy: 
-    name: socket_proxy
-    driver: bridge
-    internal: true
-    ipam: 
-      config: 
-        - subnet: 172.20.0.0/24
-
-  management: 
-    name: management
-    driver: bridge
-    ipam: 
-      config: 
-        - subnet: 172.20.10.0/24
-
-  applications: 
-    name: applications
-    driver: bridge
-    ipam: 
-      config: 
-        - subnet: 172.20.20.0/24
+  

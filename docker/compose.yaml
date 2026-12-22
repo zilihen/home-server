@@ -1,0 +1,50 @@
+name: networks
+
+networks: 
+  management: 
+    name: management
+    driver: bridge
+    ipam: 
+      config: 
+        - subnet: 172.20.10.0/24
+
+  applications: 
+    name: applications
+    driver: bridge
+    ipam: 
+      config: 
+        - subnet: 172.20.20.0/24
+
+services: 
+  netbird-client: 
+    image: netbirdio/netbird:latest
+    container_name: netbird-client
+    hostname: docker-router
+    restart: unless-stopped
+    cap_add: 
+      - NET_ADMIN
+      - SYS_ADMIN
+      - SYS_RESOURCE
+    devices: 
+      - dev/net/tun
+    environment:
+      - NB_SETUP_KEY=${SETUP_KEY}
+    sysctls:
+      # - net.ipv6.conf.all.disable_ipv6=0
+      # - net.ipv6.conf.all.forwarding=1
+      - net.ipv4.conf.all.forwarding=1
+    volumes: 
+      - netbird-client:/var/lib/netbird
+    networks: 
+      management:
+        ipv4_address: 172.20.10.10
+      applications: 
+        ipv4_address: 172.20.20.10
+
+volumes:
+  netbird-client:
+    name: netbird-client
+
+
+
+
