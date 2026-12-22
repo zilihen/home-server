@@ -20,6 +20,14 @@ sudo sh ./get-docker.sh
 > `sudo sh ./get-docker.sh --dry-run`
 
 ## Structure 
+
+This is the current structure of this repo
 * `docker/` - All docker compose files live here
+  * `management/` - any services that help me manage all docker containers and other docker services are here
+  * `applications` - where all my backend application services such as immich, jellyfin, etc lives
+
+## Docker Network
+
+As mentioned previously above, I do not expose any docker ports to the host so everything manage internally via `docker network`. 
 
 
