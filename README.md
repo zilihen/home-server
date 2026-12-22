@@ -23,11 +23,31 @@ sudo sh ./get-docker.sh
 
 This is the current structure of this repo
 * `docker/` - All docker compose files live here
-  * `management/` - any services that help me manage all docker containers and other docker services are here
-  * `applications` - where all my backend application services such as immich, jellyfin, etc lives
+    * `management/` - any services that help me manage all docker containers and other docker services are here
+    * `applications` - where all my backend application services such as immich, jellyfin, etc lives
 
 ## Docker Network
 
-As mentioned previously above, I do not expose any docker ports to the host so everything manage internally via `docker network`. 
+As mentioned previously above, I do not expose any docker ports (except for some such as http/https traffic port) to the host so everything is managed internally via `docker network`. However, it is also really easy to expose the ports to the host so external management and access can be allowed.
 
+The current docker network is structured or segmented as follow:
+* `socket-proxy`
+    * This is an internal network with the `internal` flag set to true. This means that all outbound and inbound traffic are block. Only services in this network can communicate with each other. 
+    * Currently only portainer and the docker socket proxy are on this network. The docker socket proxy allow me to set permissions (e.g. only read access is allowed) on other services that uses this proxy to access the docker socket which is why this network is set to internal only. Currently, only portainer require access to the docker socket to read and manage the docker container, by default, the proxy does not grant write access via the docker socket for any services including portainer. 
+* `management` 
+    * Portainer and Ngnix Manager is on this network
+* `applications`
+    * Ngnix Manager is on this network since it need to access the applica
+    * All my backend services
 
+> Yes, you can have one service be in multiple networks
+
+Because no ports is expose, access is a bit different: 
+* If you have a VPN service such as Netbird or Pangolin, you can install them on the docker compose stack as a gateway and access the service via internal docker ip-address that docker assign to each service. For example, if portainer admin UI is on `172.20.10.1` then accessing it would be `172.20.10.1:9000` (Note: 9000 is the default http port for portainer admin UI, while 9443 is the default https port for portainer admin UI)
+* If using a local reverse proxy manager that is on the same docker host, make sure the local reverse proxy is part of the docker network where you want to access the service.
+    * You can then directly map `subdomain.mydomain` to `<service-name>:port` since all docker services name are unique within a docker network (or network segment).
+        * Using portainer as an example again, in our local reverse proxy we can map `portainer.home.arpa` to `portainer:9000` or `172.20.10.1:9000`
+    * Note: using this approach may need to temporary expose the port to the host for the reverse proxy manager so you can set it up. After you set up the domain for the local reverse proxy manager, you remove the exposure or keep it expose (up to you).
+
+> [!tip]
+> If using the local reverse proxy, you would need to configure a DNS server (or resolver) to route traffic to your local reverse proxy host ip (Yes, the actual host ip since the traffic port is expose to the host). 
