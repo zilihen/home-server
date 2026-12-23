@@ -1,0 +1,21 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin
+    container_name: jellyfin
+    restart: unless-stopped
+    # Optional - specify the uid and gid you would like Jellyfin to use instead of root
+    user: uid:gid
+    ports:
+      # - 8096:8096/tcp # http
+      # - 8920:8920/tcp # https
+      - 7359:7359/udp # useful, broadcast jellyfin server to LAN devices
+    volumes:
+      - /path/to/config:/config
+      - /path/to/cache:/cache
+      - type: bind
+        source: ${ENV}
+        target: /media
+      - type: bind
+        source: /path/to/media2
+        target: /media2
+        read_only: true
