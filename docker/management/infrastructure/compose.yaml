@@ -64,12 +64,11 @@ services:
       # - "9000:9000" # http
     volumes: 
       - portainer_data:/data
-    networks: 
-      management:
-        ipv4_address: 172.20.10.20
-      socket_proxy: {}
     depends_on: 
       - socket-proxy
+    networks: 
+      - management
+      - socket_proxy
 
   nginx-proxy-manager:
     image: jc21/nginx-proxy-manager:latest
@@ -86,9 +85,9 @@ services:
       - npm_letsencrypt:/etc/letsencrypt
     networks:
       management:
-        ipv4_address: 172.20.10.30
-      applications: 
-        ipv4_address: 172.20.20.20 
+        ipv4_address: 172.20.10.10
+      applications: {} 
+
 volumes:
   portainer_data:
     name: portainer_data

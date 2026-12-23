@@ -37,9 +37,9 @@ services:
       - netbird-client:/var/lib/netbird
     networks: 
       management:
-        ipv4_address: 172.20.10.10
+        ipv4_address: 172.20.10.254
       applications: 
-        ipv4_address: 172.20.20.10
+        ipv4_address: 172.20.20.254
 
 volumes:
   netbird-client:

@@ -2,8 +2,11 @@
 
 Contains: 
 - Portainer
+    - Access and monitor all docker containers via the docker socket proxy. By default, I have its write permission set to false. If you wish to enable write permission, go to the `environment` field under the `socket-proxy` service and set `POST` to `"1"`.
 - Nginx Manager
+    - IP Address: `172.20.10.10`
 - Adguard Home
+- Docket Socket Proxy
 
 Internal Network
 - `socket_proxy`
