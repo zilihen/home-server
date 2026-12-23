@@ -26,7 +26,7 @@ services:
       - SYS_ADMIN
       - SYS_RESOURCE
     devices: 
-      - dev/net/tun
+      - /dev/net/tun
     environment:
       - NB_SETUP_KEY=${SETUP_KEY}
     sysctls:
