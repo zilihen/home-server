@@ -3,11 +3,13 @@
 > [!tip]
 > Run `docker compose up -d` command here first! So, all non-internal networks are set up.
 
-All non-internal networks are created and managed here: 
+All networks corresonding to one of the directory names above are created and managed here: 
 - `management`
     - subnet: `172.20.10.0/24`
+    - internal? No
 - `applications`
     - subnet: `172.20.20.0/24`
+    - internal? No
 
 I also have my VPN service set up here. If you do not wished to use this service, you can remove it or change it to something else. 
 
