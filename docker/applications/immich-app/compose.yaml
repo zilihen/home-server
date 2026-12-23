@@ -38,7 +38,7 @@ services:
       disable: false
     networks: 
       applications: 
-        ipv4_address: 172.20.20.10
+        ipv4_address: 172.20.20.30
 
   immich-machine-learning:
     container_name: immich_machine_learning

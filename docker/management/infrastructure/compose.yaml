@@ -87,7 +87,8 @@ services:
     networks:
       management:
         ipv4_address: 172.20.10.30
-      applications: {} 
+      applications: 
+        ipv4_address: 172.20.20.20 
 volumes:
   portainer_data:
     name: portainer_data
