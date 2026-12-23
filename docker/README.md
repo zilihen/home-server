@@ -1,11 +1,13 @@
 # Networks 
 
 > [!tip]
-> Run `docker compose up -d` command here first! So, all non-internal networks are setup
+> Run `docker compose up -d` command here first! So, all non-internal networks are set up.
 
 All non-internal networks are created and managed here: 
 - `management`
+    - subnet: `172.20.10.0/24`
 - `applications`
+    - subnet: `172.20.20.0/24`
 
 I also have my VPN service set up here. If you do not wished to use this service, you can remove it or change it to something else. 
 
@@ -18,11 +20,11 @@ I also have my VPN service set up here. If you do not wished to use this service
 
 ## Creating a network
 
-Here how to create a basic network
+Here how to create a basic network in a compose file.
 ```yaml 
 networks: 
-    <key-name>: # Required, you choose
-        name: <name_field> # OPTIONAL: if set, docker will create a network with the name <name_field>, useful when external compose file need to reference this network with external: true. If omitted, docker will create a network with the name <directory_name_key-name> 
+    <key-name>: # Required, you choose, services will reference this
+        name: <name_field> # OPTIONAL: if set, docker will create a network with the name "<name_field>", useful when external compose file need to reference this network with external: true. If omitted, docker will create a network with the name "<project_name>_<key-name>" where "<project_name>" is either the name of the compose project (if set) or current directory name.  
         driver: <network_driver> # OPTIONAL: docker defaults to bridge if not set. 
 ```
 
