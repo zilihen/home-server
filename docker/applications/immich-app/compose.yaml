@@ -36,9 +36,8 @@ services:
     restart: always
     healthcheck:
       disable: false
-    networks: 
-      applications: 
-        ipv4_address: 172.20.20.30
+    networks:
+      - applications 
 
   immich-machine-learning:
     container_name: immich_machine_learning
