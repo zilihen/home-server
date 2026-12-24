@@ -3,4 +3,6 @@
   - A cloud image service
 - Jellyfin
   - A cloud streaming service
-- Will set up the arr stacks at a later point in time and torrenting
+- Nextcloud
+ - A cloud drive service alternative to google drive
+ - Will set this up in the future when I have better back up solutions. 
