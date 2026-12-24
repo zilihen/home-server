@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
     cap_add:
       - NET_ADMIN
-     ports:
+    # ports:
       # - 8080:8080 # qbittorrent web interface
       # - 6881:6881 # qbittorrent torrent port
       # - 6789:6789 # nzbget, I do not have this set up
@@ -25,8 +25,8 @@ services:
       - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
       - PORT_FORWARD_ONLY=on
       - VPN_PORT_FORWARDING=on
-      - VPN_PORT_FORWARDING_UP_COMMAND=${AUTO_PORT_UP_COMMAND}
-      - VPN_PORT_FORWARDING_DOWN_COMMAND=${AUTO_PORT_DOWN_COMMAND}
+      - VPN_PORT_FORWARDING_UP_COMMAND=${AUTO_PORT_UP_COMMAND} # Only need this if vpn auto (dynamically) assign port
+      - VPN_PORT_FORWARDING_DOWN_COMMAND=${AUTO_PORT_DOWN_COMMAND} # Only need this if vpn auto (dynamically) assign port
     volumes: 
       - ./gluetun:/gluetun
     networks: 
