@@ -1,3 +1,4 @@
 .env
 postgres/
 cache/
+model-cache/
