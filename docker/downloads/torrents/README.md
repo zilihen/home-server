@@ -17,3 +17,42 @@ This is important:
 
 See [Gluetun Setup Wiki](https://github.com/qdm12/gluetun-wiki/tree/main/setup) for more information.  
 
+
+> [!warning]
+> Make sure you do NOT forward any ports that your VPN listen to on your router. 
+
+> [!tip]
+> qBittorrent may reject port forwarding API request when Gluetun try to pass the port number to qBittorrrent due to security. If so, open qBittorrent Web UI, go to `Tools -> Options -> Web UI` and enable `Bypass authentication for clients on localhost`.
+
+## Testing
+
+We now need to test to make sure it works
+
+Run the command to get host public ip
+```sh
+curl https://api.ipify.org
+```
+
+Then run (assuming your container name is `gluetun`)
+```sh
+docker run --rm --network=container:gluetun alpine:3.22 sh -c "apk add wget && wget -qO- https://ipinfo.io"
+```
+
+You should you get two different IP addresses. For more testing go to: [Gluetun Testing Wiki](https://github.com/qdm12/gluetun-wiki/blob/main/setup/test-your-setup.md)
+
+Testing kill switch, run 
+```sh
+docker stop gluetun
+```
+
+Then run
+```sh
+docker run --rm --network=container:gluetun alpine:3.22 sh -c "apk add wget && wget -qO- https://ipinfo.io"
+```
+
+You should get a connection error. This is expected. 
+
+Start it again
+```sh 
+docker start gluetun
+```
