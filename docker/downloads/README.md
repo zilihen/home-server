@@ -2,12 +2,15 @@
 
 Contains: 
 - Torrents and Indexer
-  - Still setting this up, do not have a dedicated vpn to set this up currently. 
+  - Gluetun: VPN client
+  - qBittorrent: Torrent client
+  - 
 - The arr stacks
   - Bazarr
   - Radarr
   - Sonarr
   - Seerr
+    - This need access to Jellyfin so either put it under the `applications` network or put Jellyfin under the `downloads` network. 
   - Lidarr
 
 
