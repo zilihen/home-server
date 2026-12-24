@@ -14,8 +14,33 @@ networks:
     ipam: 
       config: 
         - subnet: 172.20.20.0/24
+  downloads: 
+    name: downloads
+    driver: bridge
+    ipam: 
+      config: 
+        - subnet: 172.20.30.0/24
 
 services: 
+  nginx-proxy-manager:
+    image: jc21/nginx-proxy-manager:latest
+    container_name: nginx-proxy-manager
+    restart: unless-stopped
+    environment:
+      TZ: America/New_York
+    ports:
+      - "80:80"
+      - "443:443"
+      # - "81:81"
+    volumes:
+      - npm_data:/data
+      - npm_letsencrypt:/etc/letsencrypt
+    networks:
+      management:
+        ipv4_address: 172.20.10.10
+      applications: {} 
+      downloads: {}
+
   netbird-client: 
     image: netbirdio/netbird:latest
     container_name: netbird-client
@@ -40,11 +65,16 @@ services:
         ipv4_address: 172.20.10.254
       applications: 
         ipv4_address: 172.20.20.254
+      downloads: 
+        ipv4_address: 172.20.30.254
 
 volumes:
+  npm_data:
+    name: npm_data
+  npm_letsencrypt:
+    name: npm_letsencrypt
   netbird-client:
     name: netbird-client
-
 
 
 

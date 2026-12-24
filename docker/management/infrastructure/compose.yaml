@@ -10,8 +10,6 @@ networks:
         - subnet: 172.20.0.0/24
   management:
     external: true
-  applications:
-    external: true
 
 services: 
   socket-proxy: 
@@ -70,29 +68,7 @@ services:
       - management
       - socket_proxy
 
-  nginx-proxy-manager:
-    image: jc21/nginx-proxy-manager:latest
-    container_name: nginx-proxy-manager
-    restart: unless-stopped
-    environment:
-      TZ: America/New_York
-    ports:
-      - "80:80"
-      - "443:443"
-      # - "81:81"
-    volumes:
-      - npm_data:/data
-      - npm_letsencrypt:/etc/letsencrypt
-    networks:
-      management:
-        ipv4_address: 172.20.10.10
-      applications: {} 
-
 volumes:
   portainer_data:
     name: portainer_data
-  npm_data:
-    name: npm_data
-  npm_letsencrypt:
-    name: npm_letsencrypt
-  
+

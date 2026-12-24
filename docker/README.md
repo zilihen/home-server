@@ -10,19 +10,21 @@ All networks corresonding to one of the directory names above are created and ma
 - `applications`
     - subnet: `172.20.20.0/24`
     - internal? No
+- `downloads`
+    - subnet: `172.20.30.0/24`
+    - internal? No
 
-I also have my VPN service set up here. If you do not wished to use this service, you can remove it or change it to something else. 
+I also have my VPN service and Ngnix Manager set up here. If you do not wished to the VPN service, you can remove it or change it to something else. 
+
+Ngnix Manager Config: 
+- IP Address: `172.20.10.10`
 
 > [!warning]
-> Docker compose file does require at least one service to run. So, if you do remove the VPN service, there are some ways you can use to still set up the networks:
-> - Create a dummy service 
-> - Set an actual service
-> - Manage the network somewhere else
-> - Manually create the docker networks using the `docker network create` command
+> Docker compose file does require at least one service to run. So, if you do remove the VPN service, there are some ways you can use to still set up the networks
 
 ## Creating a network
 
-Here how to create a basic network in a compose file.
+Here how to create a basic custom network in a compose file.
 ```yaml 
 networks: 
     <key-name>: # Required, you choose, services will reference this
