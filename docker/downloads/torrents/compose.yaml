@@ -1,0 +1,89 @@
+name: torrenting
+
+networks:
+  downloads: 
+    external: true
+
+services:
+  gluetun:
+    image: qmcgaw/gluetun
+    container_name: gluetun
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+     ports:
+      # - 8080:8080 # qbittorrent web interface
+      # - 6881:6881 # qbittorrent torrent port
+      # - 6789:6789 # nzbget, I do not have this set up
+      # - 9696:9696 # prowlarr
+      # - 8191:8191 # flaresolverr
+    devices:
+      - /dev/net/tun:/dev/net/tun
+    environment:
+      - VPN_SERVICE_PROVIDER=protonvpn
+      - VPN_TYPE=wireguard
+      - WIREGUARD_PRIVATE_KEY=${WIREGUARD_PRIVATE_KEY}
+      - PORT_FORWARD_ONLY=on
+      - VPN_PORT_FORWARDING=on
+      - VPN_PORT_FORWARDING_UP_COMMAND=${AUTO_PORT_UP_COMMAND}
+      - VPN_PORT_FORWARDING_DOWN_COMMAND=${AUTO_PORT_DOWN_COMMAND}
+    volumes: 
+      - ./gluetun:/gluetun
+    networks: 
+      - downloads
+
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:latest
+    container_name: qbittorrent
+    restart: unless-stopped
+    # labels:
+      # - deunhealth.restart.on.unhealthy=true # I do not have this set up but it can useful
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+      - WEBUI_PORT=8080 # match "qbittorrent web interface" port number in gluetun's service above
+      # - TORRENTING_PORT=${FIREWALL_VPN_INPUT_PORTS} # forwarded port, pulled from .env. Need this if the VPN manually assigned a static port to you. 
+    volumes:
+      - ./qbittorrent:/config
+      - /data:/data
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    network_mode: service:gluetun
+
+  prowlarr:
+    image: lscr.io/linuxserver/prowlarr:latest
+    container_name: prowlarr
+    restart: unless-stopped
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TZ}
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - ./prowlarr:/config
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    network_mode: service:gluetun
+
+  flaresolverr:
+    image: ghcr.io/flaresolverr/flaresolverr:latest
+    container_name: flaresolverr
+    restart: unless-stopped
+    environment:
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - LOG_HTML=${LOG_HTML:-false}
+      - CAPTCHA_SOLVER=${CAPTCHA_SOLVER:-none}
+      - TZ=${TZ}
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    network_mode: service:gluetun
+
+     
+    
