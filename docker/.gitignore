@@ -1,1 +1,4 @@
 .env
+npm_data/
+npm_letsencrypt/
+netbird-client/

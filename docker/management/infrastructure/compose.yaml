@@ -61,14 +61,10 @@ services:
       # - "9443:9443" # https
       # - "9000:9000" # http
     volumes: 
-      - portainer_data:/data
+      - ./portainer_data:/data
     depends_on: 
       - socket-proxy
     networks: 
       - management
       - socket_proxy
-
-volumes:
-  portainer_data:
-    name: portainer_data
 
