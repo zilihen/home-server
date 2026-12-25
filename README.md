@@ -72,7 +72,12 @@ docker network inspect <network-name>
 
 ## Automated Script
 
-The script follows a rigid structure and assume everything live under `docker/` directory. Also, the it assume the network compose file is under `docker/` as well. 
+The script follows a rigid structure and have some assumptions: 
+- You are installing on a fresh system with nothing in this project other than what you have cloned. 
+- You have set up all the environment variables.
+- Everything live under `docker/` directory. 
+- The network compose file is under `docker/`.
+ 
 
 ```sh 
 chmod +x deploy_docker_script.sh
