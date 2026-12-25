@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 
-set -Eeuo pipefaili
+set -Eeuo pipefail
 
 #################
 # Setting it up #
