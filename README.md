@@ -70,3 +70,11 @@ To inspect a docker network:
 docker network inspect <network-name>
 ```
 
+## Automated Script
+
+The script follows a rigid structure and assume everything live under `docker/` directory. Also, the it assume the network compose file is under `docker/` as well. 
+
+```sh 
+chmod +x deploy_docker_script.sh
+./deploy_docker_script.sh
+```
