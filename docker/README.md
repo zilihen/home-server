@@ -14,10 +14,13 @@ All networks corresonding to one of the directory names above are created and ma
     - subnet: `172.20.30.0/24`
     - internal? No
 
-I also have my VPN service and Ngnix Manager set up here. If you do not wished to the VPN service, you can remove it or change it to something else. 
+> If a network is internal with `internal` flag set to true (i.e. `internal: true`). This means that all outbound and inbound traffic are block. Only services in this network can communicate with each other.
+
+I also have my VPN service and Ngnix Manager set up here. If you do not wished to the VPN service, you can remove it or change it to something else.
 
 Ngnix Manager Config: 
 - IP Address: `172.20.10.10`
+- It is part of all networks listed above since it need to access services in each network so I can forward traffic to the correct backend for access.
 
 > [!warning]
 > Docker compose file does require at least one service to run. So, if you do remove the VPN service, there are some ways you can use to still set up the networks
