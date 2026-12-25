@@ -1,7 +1,7 @@
 # Networks 
 
 > [!tip]
-> Run `docker compose up -d` command here first! So, all non-internal networks are set up.
+> Run `docker compose up -d` command here first! So, all the main networks are set up.
 
 All networks corresonding to one of the directory names above are created and managed here: 
 - `management`
