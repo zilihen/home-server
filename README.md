@@ -70,7 +70,7 @@ To inspect a docker network:
 docker network inspect <network-name>
 ```
 
-## Automated Script
+## Automated Deployment Script
 
 The script follows a rigid structure and have some assumptions: 
 - You are installing on a fresh system with nothing in this project other than what you have cloned. 

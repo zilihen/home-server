@@ -103,6 +103,16 @@ done
 echo "============================="
 echo "Total Compose file found ${#PROJECT_FILES[@]}"
 
+read -r -p "Looks Good? [y/N]: " confirm
+
+case "$confirm" in [yY])
+  echo "Continuing to Deployment..." 
+  ;;
+  *)
+  echo "Aborting..." 
+  exit 1
+esac
+
 ############################
 # Validating Compose Files #
 ############################
