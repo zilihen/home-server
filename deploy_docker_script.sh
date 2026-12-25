@@ -17,24 +17,24 @@ trap 'echo "ERROR: Script failed at line $LINENO. Aborting..."' ERR
 
 if ! command -v docker >/dev/null 2>&1; then
   echo "docker is not installed."
-
-  if ! command -v curl >/dev/null 2>&1; then
-    echo "curl is required to install Docker." 
-    exit 1
-  fi
-
-  read -r -p "Install docker? [y/N]: " answer
   
+  read -r -p "Install docker? [y/N]: " answer
+ 
   case "$answer" in [Yy])
-     echo "Installing Docker..." 
+    echo "Installing Docker..." 
+
+    if ! command -v curl >/dev/null 2>&1; then
+      echo "curl is required to install Docker." 
+      exit 1
+    fi
      
-     if curl -fsSL https://get.docker.com | sudo sh; then 
+    if curl -fsSL https://get.docker.com | sudo sh; then 
       echo "Docker Installation Completed!"
-     else
+    else
       echo "Docker Installation Failed. Aborting..."
       exit 1
-     fi
-     ;;
+    fi
+    ;;
     *) 
     
     echo "Docker Installation Declined. Aborting..." 
@@ -127,7 +127,7 @@ for i in "${!PROJECT_FILES[@]}"; do
         config -q
 done
 
-echo "Validating completed and passed"
+echo "Validating completed and passed."
 
 
 ##############
@@ -154,4 +154,6 @@ done
 echo "All deployment commands completed."
 echo "Container overview:"
 docker ps -a
+echo "==========================="
 echo "Deployment script finished."
+echo "==========================="

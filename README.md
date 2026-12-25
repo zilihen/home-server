@@ -70,13 +70,13 @@ To inspect a docker network:
 docker network inspect <network-name>
 ```
 
-## Automated Deployment Script
+## Automated Docker Deployment Script
 
 The script follows a rigid structure and have some assumptions: 
-- You are installing on a fresh system with nothing in this project other than what you have cloned. 
-- You have set up all the environment variables.
-- Everything live under `docker/` directory. 
-- The network compose file is under `docker/`.
+- You are deploying from a clean repo that is you have not yet deploy anything within this repo project yet. The script should not interfere with any containers that were deploy outside this repo project assuming that there are no overlaps. 
+- You have set up all the environment variables as needed. 
+- All docker compose files live under subdirectories within the `docker/` project directory. 
+- The network compose file live under `docker/` project as that need to be run first to set up all the networks.
  
 
 ```sh 
